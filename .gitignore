@@ -31,3 +31,4 @@ report/*.pdf
 
 # generated report figures
 figures/
+report_figures/
