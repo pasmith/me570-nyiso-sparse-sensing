@@ -1,0 +1,106 @@
+% ==============================================================================
+% Single-Column Dense-Yet-Breathable Academic Header for Pandoc + XeLaTeX
+% Combines compact vertical rhythm, side-by-side figure support, and 2-col refs
+% ==============================================================================
+
+% 1. Page Geometry: Efficient 0.65in/0.72in margins (~75 chars/line at 10pt)
+\usepackage[letterpaper, top=0.65in, bottom=0.65in, left=0.72in, right=0.72in]{geometry}
+
+% 2. Typography & Micro-Layout (Tight vertical rhythm with subtle paragraph gaps)
+\usepackage{microtype}
+\linespread{1.02}
+\setlength{\parskip}{2.8pt plus 0.8pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\interfootnotelinepenalty=10000
+
+% 3. Section Headings: Crisp hierarchy without oversized gaps
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt plus 1.5pt minus 1pt}{3pt plus 0.5pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 0.5pt}{2pt plus 0.5pt}
+\titlespacing*{\subsubsection}{0pt}{4.5pt plus 0.8pt minus 0.4pt}{1.5pt}
+
+% 4. Compact Lists
+\usepackage{enumitem}
+\setlist{
+  topsep=2pt,
+  partopsep=0pt,
+  parsep=1pt,
+  itemsep=1.8pt,
+  leftmargin=1.4em
+}
+
+% 5. Compact Display Math Spacing
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 1.5pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 1.5pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+% 6. Figures, Floats, Tables & Multi-Column Refs
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{graphicx}
+
+% Relax float placement rules so figures sit near their text references
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][]{%
+  \origfigure[htbp]
+}{%
+  \endorigfigure
+}
+
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\bottomfraction}{0.94}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+
+% Controlled breathing room around floats and captions
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{7pt plus 1.5pt minus 1.5pt}
+
+\usepackage{caption}
+\captionsetup{
+  font=footnotesize,
+  labelfont=bf,
+  labelformat=empty,
+  width=0.96\linewidth
+}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+
+% Compact yet legible table row padding
+\renewcommand{\arraystretch}{1.06}
+
+% 7. Clickable Links & Subtle Colors
+\AtBeginDocument{%
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!65!black
+  }%
+}
+
+% 8. Unicode Math/Relation Symbols (Deferred to BeginDocument for XeLaTeX)
+\usepackage{newunicodechar}
+\AtBeginDocument{%
+  \newunicodechar{≥}{\ensuremath{\geq}}%
+  \newunicodechar{≤}{\ensuremath{\leq}}%
+  \newunicodechar{≈}{\ensuremath{\approx}}%
+  \newunicodechar{≡}{\ensuremath{\equiv}}%
+  \newunicodechar{→}{\ensuremath{\rightarrow}}%
+  \newunicodechar{×}{\ensuremath{\times}}%
+  \newunicodechar{−}{\ensuremath{-}}%
+  \newunicodechar{±}{\ensuremath{\pm}}%
+  \newunicodechar{∈}{\ensuremath{\in}}%
+  \newunicodechar{∞}{\ensuremath{\infty}}%
+}
